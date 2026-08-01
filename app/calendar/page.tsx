@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
-import { getSchedules, saveSchedule } from '@/lib/storage';
+import { getSchedules, saveSchedule, getOffices } from '@/lib/storage';
 import { ScheduleEvent, Office } from '@/lib/types';
 import Modal from '@/components/Modal';
 import Badge from '@/components/Badge';
@@ -10,12 +10,18 @@ import Badge from '@/components/Badge';
 export default function CalendarPage() {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [schedules, setSchedules] = useState<ScheduleEvent[]>([]);
+  const [offices, setOffices] = useState<Office[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [officeFilter, setOfficeFilter] = useState<Office>('向南台デイサービス');
+  const [officeFilter, setOfficeFilter] = useState<string>('');
   const [selectedDate, setSelectedDate] = useState<string>('');
 
   useEffect(() => {
     setSchedules(getSchedules());
+    const fetchedOffices = getOffices();
+    setOffices(fetchedOffices);
+    if (fetchedOffices.length > 0) {
+      setOfficeFilter(fetchedOffices[0].name);
+    }
   }, []);
 
   const handlePrevMonth = () => {
@@ -74,12 +80,16 @@ export default function CalendarPage() {
           <select 
             className="form-select"
             value={officeFilter}
-            onChange={(e) => setOfficeFilter(e.target.value as Office)}
+            onChange={(e) => setOfficeFilter(e.target.value)}
             style={{ fontWeight: 'bold' }}
           >
-            <option value="向南台デイサービス">向南台デイサービス</option>
-            <option value="ふたばデイサービス">ふたばデイサービス</option>
-            <option value="ゆとりデイサービス">ゆとりデイサービス</option>
+            {offices.length === 0 ? (
+              <option value="" disabled>設定画面で事業所を追加してください</option>
+            ) : (
+              offices.map(o => (
+                <option key={o.id} value={o.name}>{o.name}</option>
+              ))
+            )}
           </select>
           <button className="btn btn-primary" onClick={() => {
             setSelectedDate(new Date().toISOString().split('T')[0]);

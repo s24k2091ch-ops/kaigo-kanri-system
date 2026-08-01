@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Plus, Search } from 'lucide-react';
-import { getHandoffs, saveHandoff } from '@/lib/storage';
+import { getHandoffs, saveHandoff, getOffices } from '@/lib/storage';
 import { HandoffRecord, Office } from '@/lib/types';
 import Modal from '@/components/Modal';
 import Badge from '@/components/Badge';
@@ -11,10 +11,11 @@ export default function HandoffPage() {
   const [handoffs, setHandoffs] = useState<HandoffRecord[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
-  const [officeFilter, setOfficeFilter] = useState<Office | 'すべて'>('すべて');
+  const [offices, setOffices] = useState<Office[]>([]);
 
   useEffect(() => {
     setHandoffs(getHandoffs());
+    setOffices(getOffices());
   }, []);
 
   const handleSave = (e: React.FormEvent<HTMLFormElement>) => {
@@ -24,7 +25,7 @@ export default function HandoffPage() {
       id: Date.now().toString(),
       date: formData.get('date') as string,
       time: formData.get('time') as string,
-      office: formData.get('office') as Office,
+      office: formData.get('office') as string,
       location: formData.get('location') as string,
       staffName: formData.get('staffName') as string,
       userName: formData.get('userName') as string,
@@ -37,6 +38,8 @@ export default function HandoffPage() {
     setHandoffs(getHandoffs());
     setIsModalOpen(false);
   };
+
+  const [officeFilter, setOfficeFilter] = useState<string>('すべて');
 
   const filteredHandoffs = handoffs.filter(h => {
     const matchesSearch = h.userName.includes(searchTerm) || h.staffName.includes(searchTerm) || h.caseDetail.includes(searchTerm);
@@ -70,13 +73,13 @@ export default function HandoffPage() {
           <select 
             className="form-select"
             value={officeFilter}
-            onChange={(e) => setOfficeFilter(e.target.value as Office | 'すべて')}
+            onChange={(e) => setOfficeFilter(e.target.value)}
             style={{ flex: '0 0 200px' }}
           >
             <option value="すべて">すべての事業所</option>
-            <option value="向南台デイサービス">向南台デイサービス</option>
-            <option value="ふたばデイサービス">ふたばデイサービス</option>
-            <option value="ゆとりデイサービス">ゆとりデイサービス</option>
+            {offices.map(o => (
+              <option key={o.id} value={o.name}>{o.name}</option>
+            ))}
           </select>
         </div>
       </div>
@@ -130,9 +133,13 @@ export default function HandoffPage() {
             <div className="form-group">
               <label className="form-label">事業所 <span style={{ color: 'var(--color-danger)' }}>*</span></label>
               <select name="office" className="form-select" required>
-                <option value="向南台デイサービス">向南台デイサービス</option>
-                <option value="ふたばデイサービス">ふたばデイサービス</option>
-                <option value="ゆとりデイサービス">ゆとりデイサービス</option>
+                {offices.length === 0 ? (
+                  <option value="" disabled selected>設定画面で事業所を追加してください</option>
+                ) : (
+                  offices.map(o => (
+                    <option key={o.id} value={o.name}>{o.name}</option>
+                  ))
+                )}
               </select>
             </div>
             <div className="form-group">

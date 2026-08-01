@@ -1,10 +1,13 @@
-export type Office = '向南台デイサービス' | 'ふたばデイサービス' | 'ゆとりデイサービス';
+export interface Office {
+  id: string;
+  name: string;
+}
 
 export interface HandoffRecord {
   id: string;
   date: string;
   time: string;
-  office: Office;
+  office: string;
   location: string;
   staffName: string;
   userName: string;
@@ -16,7 +19,7 @@ export interface HandoffRecord {
 
 export interface ScheduleEvent {
   id: string;
-  office: Office;
+  office: string;
   date: string; // YYYY-MM-DD
   title: string;
   description?: string;

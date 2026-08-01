@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, ClipboardList, Calendar, Hospital, Users } from 'lucide-react';
+import { Home, ClipboardList, Calendar, Hospital, Users, Settings } from 'lucide-react';
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -13,6 +13,7 @@ export default function Sidebar() {
     { name: 'カレンダー', path: '/calendar', icon: Calendar },
     { name: '病院情報', path: '/hospital', icon: Hospital },
     { name: 'カンファレンス', path: '/conference', icon: Users },
+    { name: '事業所設定', path: '/settings', icon: Settings },
   ];
 
   return (

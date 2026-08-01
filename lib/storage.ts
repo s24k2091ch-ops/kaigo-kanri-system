@@ -1,4 +1,4 @@
-import { HandoffRecord, ScheduleEvent, Hospital, ConferenceRecord } from './types';
+import { HandoffRecord, ScheduleEvent, Hospital, ConferenceRecord, Office } from './types';
 
 // Generic helper to get data
 function getData<T>(key: string): T[] {
@@ -40,3 +40,15 @@ export const saveConference = (record: ConferenceRecord) => {
   const data = getConferences();
   setData('kaigo_conferences', [record, ...data]);
 };
+
+// --- Offices ---
+export const getOffices = () => getData<Office>('kaigo_offices');
+export const saveOffice = (office: Office) => {
+  const data = getOffices();
+  setData('kaigo_offices', [...data, office]);
+};
+export const deleteOffice = (id: string) => {
+  const data = getOffices();
+  setData('kaigo_offices', data.filter(o => o.id !== id));
+};
+
