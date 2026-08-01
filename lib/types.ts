@@ -1,59 +1,43 @@
-// 事業所
 export type Office = '向南台デイサービス' | 'ふたばデイサービス' | 'ゆとりデイサービス';
-export const OFFICES: Office[] = ['向南台デイサービス', 'ふたばデイサービス', 'ゆとりデイサービス'];
 
-// 申し送り（トラブル記録）
-export interface Moshiokuri {
+export interface HandoffRecord {
   id: string;
-  date: string;          // YYYY-MM-DD
-  time: string;          // HH:mm
-  location: string;      // 場所
-  staffName: string;     // 職員名
-  userName: string;      // 利用者名
-  office: Office;        // 事業所
-  content: string;       // 事例・内容
-  hospitalContact: boolean;   // 病院連絡有無
-  familyContact: boolean;     // ご家族連絡有無
-  hospitalContactNote: string; // 連絡先メモ
-  familyContactNote: string;   // 家族連絡メモ
-  createdAt: string;
+  date: string;
+  time: string;
+  office: Office;
+  location: string;
+  staffName: string;
+  userName: string;
+  caseDetail: string;
+  hospitalContact: boolean;
+  familyContact: boolean;
+  createdAt: number;
 }
 
-// カレンダー予定
 export interface ScheduleEvent {
   id: string;
   office: Office;
-  date: string;          // YYYY-MM-DD
+  date: string; // YYYY-MM-DD
   title: string;
-  startTime?: string;    // HH:mm
-  endTime?: string;      // HH:mm
-  category: 'general' | 'hospital' | 'meeting' | 'outing';
-  note?: string;
-  createdAt: string;
+  description?: string;
+  isHospitalVisit: boolean;
 }
 
-// 病院情報
 export interface Hospital {
   id: string;
   name: string;
   phone: string;
-  address?: string;
-  hours: string;         // 営業時間テキスト
-  closedDays: string;    // 定休日テキスト
-  url?: string;
-  department?: string;   // 診療科
-  note?: string;
-  createdAt: string;
+  businessHours: string;
+  closedDays: string;
+  url: string;
 }
 
-// カンファレンス記録
-export interface Conference {
+export interface ConferenceRecord {
   id: string;
-  date: string;          // YYYY-MM-DD
-  time: string;          // HH:mm
+  date: string;
+  time: string;
   location: string;
-  office: Office;
-  participants: string;  // 参加職員名（カンマ区切り）
+  staffNames: string[];
   content: string;
-  createdAt: string;
+  createdAt: number;
 }
