@@ -19,6 +19,14 @@ export const saveHandoff = (record: HandoffRecord) => {
   const data = getHandoffs();
   setData('kaigo_handoffs', [record, ...data]);
 };
+export const updateHandoff = (updatedRecord: HandoffRecord) => {
+  const data = getHandoffs();
+  setData('kaigo_handoffs', data.map(r => r.id === updatedRecord.id ? updatedRecord : r));
+};
+export const deleteHandoff = (id: string) => {
+  const data = getHandoffs();
+  setData('kaigo_handoffs', data.filter(r => r.id !== id));
+};
 
 // --- Schedules ---
 export const getSchedules = () => getData<ScheduleEvent>('kaigo_schedules');
